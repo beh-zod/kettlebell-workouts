@@ -30,13 +30,15 @@ export function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-xl">
+    <nav className="sticky top-0 z-50 border-b border-border glass">
       <div className="max-w-5xl mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 text-xl font-bold">
-            <span className="text-2xl">🏋️</span>
-            <span className="hidden sm:inline bg-gradient-to-r from-[#FF33AD] to-[#CC007A] bg-clip-text text-transparent">
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center border border-accent/20 group-hover:bg-accent/20 transition-colors">
+              <Dumbbell className="w-4 h-4 text-accent" />
+            </div>
+            <span className="hidden sm:inline text-lg font-bold tracking-tight text-foreground">
               Kettlebell
             </span>
           </Link>
@@ -51,10 +53,10 @@ export function Navigation() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all",
+                    "flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all",
                     isActive
-                      ? "bg-[#FF0099]/10 text-[#FF0099]"
-                      : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
+                      ? "bg-accent/10 text-accent"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
                   )}
                 >
                   <Icon className="w-4 h-4" />
@@ -68,17 +70,19 @@ export function Navigation() {
           <div className="flex items-center gap-2">
             {session?.user ? (
               <div className="hidden md:flex items-center gap-3">
-                <div className="flex items-center gap-2 text-sm text-zinc-400">
-                  <User className="w-4 h-4" />
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <div className="w-7 h-7 rounded-full bg-muted border border-border flex items-center justify-center">
+                    <User className="w-3.5 h-3.5" />
+                  </div>
                   <span className="max-w-[120px] truncate">
                     {session.user.name || session.user.email}
                   </span>
                 </div>
                 <Button
                   variant="ghost"
-                  size="sm"
+                  size="icon"
                   onClick={() => signOut()}
-                  className="text-zinc-400 hover:text-zinc-100"
+                  className="text-muted-foreground hover:text-foreground"
                 >
                   <LogOut className="w-4 h-4" />
                 </Button>
@@ -100,6 +104,7 @@ export function Navigation() {
               size="icon"
               className="md:hidden"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             >
               {mobileMenuOpen ? (
                 <X className="w-5 h-5" />
@@ -112,7 +117,7 @@ export function Navigation() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-zinc-800 animate-slide-up">
+          <div className="md:hidden py-4 border-t border-border animate-slide-up">
             <div className="flex flex-col gap-1">
               {navItems.map((item) => {
                 const Icon = item.icon
@@ -124,9 +129,9 @@ export function Navigation() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={cn(
                       "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all",
-                    isActive
-                      ? "bg-[#FF0099]/10 text-[#FF0099]"
-                        : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
+                      isActive
+                        ? "bg-accent/10 text-accent"
+                        : "text-muted-foreground hover:text-foreground hover:bg-muted"
                     )}
                   >
                     <Icon className="w-5 h-5" />
@@ -135,12 +140,14 @@ export function Navigation() {
                 )
               })}
               
-              <div className="my-2 border-t border-zinc-800" />
+              <div className="my-2 border-t border-border" />
               
               {session?.user ? (
                 <>
-                  <div className="flex items-center gap-3 px-4 py-3 text-sm text-zinc-400">
-                    <User className="w-5 h-5" />
+                  <div className="flex items-center gap-3 px-4 py-3 text-sm text-muted-foreground">
+                    <div className="w-7 h-7 rounded-full bg-muted border border-border flex items-center justify-center">
+                      <User className="w-3.5 h-3.5" />
+                    </div>
                     <span className="truncate">
                       {session.user.name || session.user.email}
                     </span>
@@ -150,7 +157,7 @@ export function Navigation() {
                       signOut()
                       setMobileMenuOpen(false)
                     }}
-                    className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-all"
+                    className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-all cursor-pointer"
                   >
                     <LogOut className="w-5 h-5" />
                     Sign Out
@@ -161,14 +168,14 @@ export function Navigation() {
                   <Link
                     href="/login"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-all"
+                    className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
                   >
                     Sign In
                   </Link>
                   <Link
                     href="/signup"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center gap-2 mx-4 py-3 rounded-lg text-sm font-medium bg-[#FF0099] text-white hover:bg-[#FF33AD] transition-all"
+                    className="flex items-center justify-center gap-2 mx-4 py-3 rounded-xl text-sm font-semibold bg-accent text-accent-foreground hover:bg-orange-600 transition-all"
                   >
                     Sign Up
                   </Link>
@@ -181,4 +188,3 @@ export function Navigation() {
     </nav>
   )
 }
-

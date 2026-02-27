@@ -15,9 +15,10 @@ import {
   SkipForward, 
   Minus, 
   Plus,
-  Trophy,
   RotateCcw,
-  Home
+  Home,
+  Trophy,
+  Dumbbell
 } from "lucide-react"
 
 interface GeneratedExercise {
@@ -57,12 +58,11 @@ export default function WorkoutPage() {
       const data = JSON.parse(stored) as WorkoutData
       setWorkout(data)
       
-      // Initialize progress for each exercise
       const initialProgress = new Map<number, ExerciseProgress>()
       data.exercises.forEach((ex, i) => {
         initialProgress.set(i, {
           completedSets: [],
-          weight: 16, // Default 16kg
+          weight: 16,
           reps: ex.reps,
           skipped: false,
         })
@@ -76,7 +76,7 @@ export default function WorkoutPage() {
   if (!workout) {
     return (
       <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[#FF0099]/30 border-t-[#FF0099] rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-accent/30 border-t-accent rounded-full animate-spin" />
       </div>
     )
   }
@@ -111,7 +111,6 @@ export default function WorkoutPage() {
     const newCompletedSets = [...currentProgress.completedSets, currentProgress.reps]
     updateProgress({ completedSets: newCompletedSets })
     
-    // If all sets done, auto-advance after delay
     if (newCompletedSets.length >= currentExercise.sets) {
       setTimeout(() => {
         if (currentIndex < totalExercises - 1) {
@@ -157,23 +156,25 @@ export default function WorkoutPage() {
 
     return (
       <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
-        <Card className="max-w-md w-full p-8 text-center animate-slide-up">
-          <div className="text-6xl mb-4">🎉</div>
-          <h1 className="text-3xl font-bold mb-2">Workout Complete!</h1>
-          <p className="text-zinc-400 mb-6">Great job pushing through today</p>
+        <Card className="max-w-md w-full p-8 text-center animate-scale-in">
+          <div className="w-16 h-16 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-6">
+            <Trophy className="w-8 h-8 text-accent" />
+          </div>
+          <h1 className="text-3xl font-bold mb-2 text-foreground">Workout Complete!</h1>
+          <p className="text-muted-foreground mb-8">Great job pushing through today</p>
           
           <div className="grid grid-cols-3 gap-4 mb-8">
-            <div className="p-4 rounded-xl bg-zinc-800/50">
-              <div className="text-2xl font-bold text-[#FF0099]">{completedExercises}</div>
-              <div className="text-xs text-zinc-500">Exercises</div>
+            <div className="p-4 rounded-xl bg-muted border border-border">
+              <div className="text-2xl font-bold text-accent">{completedExercises}</div>
+              <div className="text-xs text-muted-foreground mt-1">Exercises</div>
             </div>
-            <div className="p-4 rounded-xl bg-zinc-800/50">
-              <div className="text-2xl font-bold text-[#FF0099]">{totalSets}</div>
-              <div className="text-xs text-zinc-500">Sets</div>
+            <div className="p-4 rounded-xl bg-muted border border-border">
+              <div className="text-2xl font-bold text-foreground">{totalSets}</div>
+              <div className="text-xs text-muted-foreground mt-1">Sets</div>
             </div>
-            <div className="p-4 rounded-xl bg-zinc-800/50">
-              <div className="text-2xl font-bold text-[#FF0099]">{totalReps}</div>
-              <div className="text-xs text-zinc-500">Reps</div>
+            <div className="p-4 rounded-xl bg-muted border border-border">
+              <div className="text-2xl font-bold text-foreground">{totalReps}</div>
+              <div className="text-xs text-muted-foreground mt-1">Reps</div>
             </div>
           </div>
 
@@ -214,8 +215,7 @@ export default function WorkoutPage() {
 
   return (
     <div className="min-h-[calc(100vh-4rem)] relative">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-pink-900/5 via-zinc-950 to-zinc-950" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-accent/[0.03] rounded-full blur-3xl pointer-events-none" />
       
       <div className="relative max-w-2xl mx-auto px-4 py-6">
         {/* Progress Header */}
@@ -229,24 +229,24 @@ export default function WorkoutPage() {
             Exit
           </Button>
           
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-zinc-400">
-              {currentIndex + 1} / {totalExercises}
+          <div className="flex items-center gap-3">
+            <span className="text-sm text-muted-foreground font-mono">
+              {currentIndex + 1}/{totalExercises}
             </span>
-            <div className="w-24 h-2 bg-zinc-800 rounded-full overflow-hidden">
+            <div className="w-24 h-1.5 bg-muted rounded-full overflow-hidden">
               <div 
-                className="h-full bg-[#FF0099] transition-all duration-300"
+                className="h-full bg-accent rounded-full transition-all duration-300"
                 style={{ width: `${((currentIndex + 1) / totalExercises) * 100}%` }}
               />
             </div>
           </div>
 
-          <div className="flex gap-1">
+          <div className="flex gap-0.5 p-0.5 bg-muted rounded-lg border border-border">
             <button
               onClick={() => setUnits("kg")}
               className={cn(
-                "px-2 py-1 text-xs rounded",
-                units === "kg" ? "bg-[#FF0099] text-white" : "text-zinc-500"
+                "px-2 py-1 text-xs rounded-md transition-all font-medium cursor-pointer",
+                units === "kg" ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground"
               )}
             >
               kg
@@ -254,8 +254,8 @@ export default function WorkoutPage() {
             <button
               onClick={() => setUnits("lbs")}
               className={cn(
-                "px-2 py-1 text-xs rounded",
-                units === "lbs" ? "bg-[#FF0099] text-white" : "text-zinc-500"
+                "px-2 py-1 text-xs rounded-md transition-all font-medium cursor-pointer",
+                units === "lbs" ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground"
               )}
             >
               lbs
@@ -264,82 +264,84 @@ export default function WorkoutPage() {
         </div>
 
         {/* Exercise Card */}
-        <Card className="p-6 mb-6 animate-slide-up">
-          {/* Exercise Visual Placeholder */}
-          <div className="aspect-video bg-zinc-800/50 rounded-xl mb-6 flex items-center justify-center border border-zinc-700/50">
+        <Card className="p-6 mb-4 animate-slide-up">
+          {/* Exercise Visual */}
+          <div className="aspect-video bg-muted rounded-xl mb-6 flex items-center justify-center border border-border">
             <div className="text-center">
-              <div className="text-6xl mb-2">🏋️</div>
-              <p className="text-zinc-500 text-sm">Animation coming soon</p>
+              <div className="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-3">
+                <Dumbbell className="w-7 h-7 text-accent" />
+              </div>
+              <p className="text-muted-foreground text-sm">Animation coming soon</p>
             </div>
           </div>
 
           {/* Exercise Info */}
           <div className="text-center mb-6">
-            <h1 className="text-2xl font-bold mb-2">{currentExercise.exercise.name}</h1>
+            <h1 className="text-2xl font-bold mb-2 text-foreground">{currentExercise.exercise.name}</h1>
             <div className="flex items-center justify-center gap-2 text-sm">
               <span className={cn(
-                "px-2 py-0.5 rounded-full",
-                currentExercise.exercise.difficulty === "beginner" && "bg-green-500/20 text-green-400",
-                currentExercise.exercise.difficulty === "intermediate" && "bg-yellow-500/20 text-yellow-400",
-                currentExercise.exercise.difficulty === "advanced" && "bg-red-500/20 text-red-400"
+                "px-2 py-0.5 rounded-full text-xs font-medium",
+                currentExercise.exercise.difficulty === "beginner" && "bg-success/15 text-success",
+                currentExercise.exercise.difficulty === "intermediate" && "bg-warning/15 text-warning",
+                currentExercise.exercise.difficulty === "advanced" && "bg-destructive/15 text-destructive"
               )}>
                 {currentExercise.exercise.difficulty}
               </span>
-              <span className="text-zinc-500">•</span>
-              <span className="text-zinc-400">{currentExercise.exercise.equipment}</span>
+              <span className="text-border">|</span>
+              <span className="text-muted-foreground">{currentExercise.exercise.equipment}</span>
             </div>
-            <p className="text-zinc-500 mt-2">{currentExercise.exercise.description}</p>
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{currentExercise.exercise.description}</p>
           </div>
 
           {/* Controls */}
           <div className="grid grid-cols-3 gap-4 mb-6">
             {/* Sets */}
             <div className="text-center">
-              <div className="text-xs text-zinc-500 uppercase tracking-wide mb-2">Sets</div>
+              <div className="text-xs text-muted-foreground uppercase tracking-widest mb-2">Sets</div>
               <div className="text-3xl font-bold">
-                <span className="text-[#FF0099]">{currentProgress.completedSets.length}</span>
-                <span className="text-zinc-600"> / {currentExercise.sets}</span>
+                <span className="text-accent">{currentProgress.completedSets.length}</span>
+                <span className="text-border"> / {currentExercise.sets}</span>
               </div>
             </div>
 
             {/* Reps */}
             <div className="text-center">
-              <div className="text-xs text-zinc-500 uppercase tracking-wide mb-2">Reps</div>
+              <div className="text-xs text-muted-foreground uppercase tracking-widest mb-2">Reps</div>
               <div className="flex items-center justify-center gap-2">
                 <button
                   onClick={() => adjustReps("down")}
-                  className="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 flex items-center justify-center transition-colors"
+                  className="w-8 h-8 rounded-lg bg-muted border border-border hover:bg-border flex items-center justify-center transition-colors cursor-pointer"
                 >
-                  <Minus className="w-4 h-4" />
+                  <Minus className="w-4 h-4 text-muted-foreground" />
                 </button>
-                <span className="text-3xl font-bold w-12">{currentProgress.reps}</span>
+                <span className="text-3xl font-bold w-12 text-foreground">{currentProgress.reps}</span>
                 <button
                   onClick={() => adjustReps("up")}
-                  className="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 flex items-center justify-center transition-colors"
+                  className="w-8 h-8 rounded-lg bg-muted border border-border hover:bg-border flex items-center justify-center transition-colors cursor-pointer"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="w-4 h-4 text-muted-foreground" />
                 </button>
               </div>
             </div>
 
             {/* Weight */}
             <div className="text-center">
-              <div className="text-xs text-zinc-500 uppercase tracking-wide mb-2">Weight</div>
+              <div className="text-xs text-muted-foreground uppercase tracking-widest mb-2">Weight</div>
               <div className="flex items-center justify-center gap-2">
                 <button
                   onClick={() => adjustWeight("down")}
-                  className="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 flex items-center justify-center transition-colors"
+                  className="w-8 h-8 rounded-lg bg-muted border border-border hover:bg-border flex items-center justify-center transition-colors cursor-pointer"
                 >
-                  <Minus className="w-4 h-4" />
+                  <Minus className="w-4 h-4 text-muted-foreground" />
                 </button>
-                <span className="text-2xl font-bold w-16">
+                <span className="text-2xl font-bold w-16 text-foreground">
                   {formatWeight(currentProgress.weight, units)}
                 </span>
                 <button
                   onClick={() => adjustWeight("up")}
-                  className="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 flex items-center justify-center transition-colors"
+                  className="w-8 h-8 rounded-lg bg-muted border border-border hover:bg-border flex items-center justify-center transition-colors cursor-pointer"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="w-4 h-4 text-muted-foreground" />
                 </button>
               </div>
             </div>
@@ -353,8 +355,8 @@ export default function WorkoutPage() {
                 className={cn(
                   "w-3 h-3 rounded-full transition-all",
                   i < currentProgress.completedSets.length
-                    ? "bg-[#FF0099]"
-                    : "bg-zinc-700"
+                    ? "bg-accent shadow-[0_0_6px_rgba(249,115,22,0.4)]"
+                    : "bg-muted border border-border"
                 )}
               />
             ))}
@@ -385,7 +387,7 @@ export default function WorkoutPage() {
         </Card>
 
         {/* Exercise Navigation */}
-        <div className="flex gap-3">
+        <div className="flex gap-3 mb-4">
           <Button
             variant="outline"
             className="flex-1"
@@ -407,17 +409,17 @@ export default function WorkoutPage() {
         </div>
 
         {/* Instructions */}
-        <Card className="p-4 mt-6 animate-slide-up stagger-1">
-          <h3 className="font-semibold mb-2">Instructions</h3>
-          <ol className="list-decimal list-inside space-y-1 text-sm text-zinc-400">
+        <Card className="p-5 animate-slide-up stagger-1">
+          <h3 className="font-semibold mb-3 text-foreground text-sm">Instructions</h3>
+          <ol className="list-decimal list-inside space-y-1.5 text-sm text-muted-foreground leading-relaxed">
             {currentExercise.exercise.instructions.map((instruction, i) => (
               <li key={i}>{instruction}</li>
             ))}
           </ol>
           {currentExercise.exercise.tips && currentExercise.exercise.tips.length > 0 && (
             <>
-              <h4 className="font-medium mt-4 mb-2 text-[#FF0099]">Tips</h4>
-              <ul className="list-disc list-inside space-y-1 text-sm text-zinc-400">
+              <h4 className="font-medium mt-4 mb-2 text-accent text-sm">Tips</h4>
+              <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground leading-relaxed">
                 {currentExercise.exercise.tips.map((tip, i) => (
                   <li key={i}>{tip}</li>
                 ))}
@@ -429,4 +431,3 @@ export default function WorkoutPage() {
     </div>
   )
 }
-

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
-import { LogIn, Moon, Sun, Monitor, Check, Save } from "lucide-react"
+import { LogIn, Moon, Sun, Monitor, Check, Save, Settings2 } from "lucide-react"
 import { useTheme } from "next-themes"
 
 export default function SettingsPage() {
@@ -18,7 +18,6 @@ export default function SettingsPage() {
   const [saved, setSaved] = useState(false)
 
   const handleSave = () => {
-    // In production, this would save to the database
     setSaved(true)
     setTimeout(() => setSaved(false), 2000)
   }
@@ -27,9 +26,11 @@ export default function SettingsPage() {
     return (
       <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
         <Card className="max-w-md w-full p-8 text-center">
-          <div className="text-5xl mb-4">⚙️</div>
-          <h1 className="text-2xl font-bold mb-2">Customize Your Experience</h1>
-          <p className="text-zinc-400 mb-6">
+          <div className="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-5">
+            <Settings2 className="w-7 h-7 text-accent" />
+          </div>
+          <h1 className="text-2xl font-bold mb-2 text-foreground">Customize Your Experience</h1>
+          <p className="text-muted-foreground mb-6 leading-relaxed">
             Sign in to save your preferences and customize your workout experience.
           </p>
           <Button asChild>
@@ -45,14 +46,13 @@ export default function SettingsPage() {
 
   return (
     <div className="min-h-[calc(100vh-4rem)] relative">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-pink-900/5 via-zinc-950 to-zinc-950" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-accent/[0.03] rounded-full blur-3xl pointer-events-none" />
       
       <div className="relative max-w-2xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-1">Settings</h1>
-          <p className="text-zinc-400">Customize your workout experience</p>
+          <h1 className="text-3xl font-bold mb-1 text-foreground">Settings</h1>
+          <p className="text-muted-foreground">Customize your workout experience</p>
         </div>
 
         <div className="space-y-6">
@@ -69,7 +69,7 @@ export default function SettingsPage() {
                   id="email"
                   value={session.user?.email || ""}
                   disabled
-                  className="bg-zinc-800/50"
+                  className="opacity-60"
                 />
               </div>
               <div className="space-y-2">
@@ -94,26 +94,26 @@ export default function SettingsPage() {
                 <button
                   onClick={() => setUnits("kg")}
                   className={cn(
-                    "flex-1 p-4 rounded-xl border-2 transition-all text-center",
+                    "flex-1 p-4 rounded-xl border transition-all text-center cursor-pointer",
                     units === "kg"
-                      ? "border-[#FF0099] bg-[#FF0099]/10"
-                      : "border-zinc-800 hover:border-zinc-700"
+                      ? "border-accent bg-accent/10 shadow-[0_0_0_1px_rgba(249,115,22,0.3)]"
+                      : "border-border hover:border-border-hover"
                   )}
                 >
-                  <div className="text-2xl font-bold mb-1">kg</div>
-                  <div className="text-sm text-zinc-500">Kilograms</div>
+                  <div className={cn("text-2xl font-bold mb-1", units === "kg" ? "text-accent" : "text-foreground")}>kg</div>
+                  <div className="text-sm text-muted-foreground">Kilograms</div>
                 </button>
                 <button
                   onClick={() => setUnits("lbs")}
                   className={cn(
-                    "flex-1 p-4 rounded-xl border-2 transition-all text-center",
+                    "flex-1 p-4 rounded-xl border transition-all text-center cursor-pointer",
                     units === "lbs"
-                      ? "border-[#FF0099] bg-[#FF0099]/10"
-                      : "border-zinc-800 hover:border-zinc-700"
+                      ? "border-accent bg-accent/10 shadow-[0_0_0_1px_rgba(249,115,22,0.3)]"
+                      : "border-border hover:border-border-hover"
                   )}
                 >
-                  <div className="text-2xl font-bold mb-1">lbs</div>
-                  <div className="text-sm text-zinc-500">Pounds</div>
+                  <div className={cn("text-2xl font-bold mb-1", units === "lbs" ? "text-accent" : "text-foreground")}>lbs</div>
+                  <div className="text-sm text-muted-foreground">Pounds</div>
                 </button>
               </div>
             </CardContent>
@@ -127,42 +127,25 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent>
               <div className="flex gap-3">
-                <button
-                  onClick={() => setTheme("light")}
-                  className={cn(
-                    "flex-1 p-4 rounded-xl border-2 transition-all text-center",
-                    theme === "light"
-                      ? "border-[#FF0099] bg-[#FF0099]/10"
-                      : "border-zinc-800 hover:border-zinc-700"
-                  )}
-                >
-                  <Sun className="w-6 h-6 mx-auto mb-2" />
-                  <div className="text-sm">Light</div>
-                </button>
-                <button
-                  onClick={() => setTheme("dark")}
-                  className={cn(
-                    "flex-1 p-4 rounded-xl border-2 transition-all text-center",
-                    theme === "dark"
-                      ? "border-[#FF0099] bg-[#FF0099]/10"
-                      : "border-zinc-800 hover:border-zinc-700"
-                  )}
-                >
-                  <Moon className="w-6 h-6 mx-auto mb-2" />
-                  <div className="text-sm">Dark</div>
-                </button>
-                <button
-                  onClick={() => setTheme("system")}
-                  className={cn(
-                    "flex-1 p-4 rounded-xl border-2 transition-all text-center",
-                    theme === "system"
-                      ? "border-[#FF0099] bg-[#FF0099]/10"
-                      : "border-zinc-800 hover:border-zinc-700"
-                  )}
-                >
-                  <Monitor className="w-6 h-6 mx-auto mb-2" />
-                  <div className="text-sm">System</div>
-                </button>
+                {[
+                  { value: "light", label: "Light", icon: Sun },
+                  { value: "dark", label: "Dark", icon: Moon },
+                  { value: "system", label: "System", icon: Monitor },
+                ].map(({ value, label, icon: Icon }) => (
+                  <button
+                    key={value}
+                    onClick={() => setTheme(value)}
+                    className={cn(
+                      "flex-1 p-4 rounded-xl border transition-all text-center cursor-pointer",
+                      theme === value
+                        ? "border-accent bg-accent/10 shadow-[0_0_0_1px_rgba(249,115,22,0.3)]"
+                        : "border-border hover:border-border-hover"
+                    )}
+                  >
+                    <Icon className={cn("w-6 h-6 mx-auto mb-2", theme === value ? "text-accent" : "text-muted-foreground")} />
+                    <div className={cn("text-sm font-medium", theme === value ? "text-accent" : "text-muted-foreground")}>{label}</div>
+                  </button>
+                ))}
               </div>
             </CardContent>
           </Card>
@@ -177,7 +160,7 @@ export default function SettingsPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>Light exercises</Label>
-                  <select className="w-full h-11 rounded-lg border-2 border-zinc-700 bg-zinc-900 px-4 text-zinc-100 focus:border-[#FF0099] focus:outline-none">
+                  <select className="w-full h-11 rounded-xl border border-border bg-muted px-4 text-foreground focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring transition-all">
                     <option>8 kg / 18 lbs</option>
                     <option>12 kg / 26 lbs</option>
                     <option>16 kg / 35 lbs</option>
@@ -185,7 +168,7 @@ export default function SettingsPage() {
                 </div>
                 <div className="space-y-2">
                   <Label>Heavy exercises</Label>
-                  <select className="w-full h-11 rounded-lg border-2 border-zinc-700 bg-zinc-900 px-4 text-zinc-100 focus:border-[#FF0099] focus:outline-none">
+                  <select className="w-full h-11 rounded-xl border border-border bg-muted px-4 text-foreground focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring transition-all">
                     <option>16 kg / 35 lbs</option>
                     <option>20 kg / 44 lbs</option>
                     <option>24 kg / 53 lbs</option>
@@ -217,16 +200,16 @@ export default function SettingsPage() {
           </Button>
 
           {/* Danger Zone */}
-          <Card className="border-red-500/20 animate-slide-up stagger-4">
+          <Card className="border-destructive/20 animate-slide-up stagger-4">
             <CardHeader>
-              <CardTitle className="text-red-500">Danger Zone</CardTitle>
+              <CardTitle className="text-destructive">Danger Zone</CardTitle>
               <CardDescription>Irreversible actions</CardDescription>
             </CardHeader>
             <CardContent>
               <Button variant="destructive" className="w-full">
                 Delete Account
               </Button>
-              <p className="text-xs text-zinc-500 mt-2 text-center">
+              <p className="text-xs text-muted-foreground mt-2 text-center">
                 This will permanently delete your account and all workout data.
               </p>
             </CardContent>
@@ -236,4 +219,3 @@ export default function SettingsPage() {
     </div>
   )
 }
-

@@ -11,7 +11,8 @@ import {
   ChevronDown, 
   ChevronUp,
   Dumbbell,
-  Info
+  Info,
+  BookOpen
 } from "lucide-react"
 
 export default function LibraryPage() {
@@ -19,7 +20,6 @@ export default function LibraryPage() {
   const [selectedMuscleGroup, setSelectedMuscleGroup] = useState<MuscleGroup | "all">("all")
   const [expandedExercise, setExpandedExercise] = useState<string | null>(null)
 
-  // Filter exercises based on search and muscle group
   const filteredExercises = useMemo(() => {
     return exercises.filter(exercise => {
       const matchesSearch = search === "" || 
@@ -34,7 +34,6 @@ export default function LibraryPage() {
     })
   }, [search, selectedMuscleGroup])
 
-  // Group exercises by muscle group for the "all" view
   const groupedExercises = useMemo(() => {
     if (selectedMuscleGroup !== "all") return null
     
@@ -57,39 +56,39 @@ export default function LibraryPage() {
     return (
       <Card
         className={cn(
-          "overflow-hidden transition-all duration-300 animate-slide-up",
+          "overflow-hidden transition-all duration-200 animate-slide-up",
           `stagger-${Math.min((index % 8) + 1, 8)}`,
-          isExpanded && "ring-1 ring-[#FF0099]/50"
+          isExpanded && "ring-1 ring-accent/40"
         )}
       >
         <button
           onClick={() => toggleExpand(exercise.name)}
-          className="w-full p-4 text-left"
+          className="w-full p-4 text-left cursor-pointer"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1">
-                <h3 className="font-semibold truncate">{exercise.name}</h3>
+                <h3 className="font-semibold truncate text-foreground">{exercise.name}</h3>
                 <span className={cn(
-                  "px-1.5 py-0.5 rounded text-xs shrink-0",
-                  exercise.difficulty === "beginner" && "bg-green-500/20 text-green-400",
-                  exercise.difficulty === "intermediate" && "bg-yellow-500/20 text-yellow-400",
-                  exercise.difficulty === "advanced" && "bg-red-500/20 text-red-400"
+                  "px-1.5 py-0.5 rounded text-xs shrink-0 font-medium",
+                  exercise.difficulty === "beginner" && "bg-success/15 text-success",
+                  exercise.difficulty === "intermediate" && "bg-warning/15 text-warning",
+                  exercise.difficulty === "advanced" && "bg-destructive/15 text-destructive"
                 )}>
                   {exercise.difficulty}
                 </span>
               </div>
-              <p className="text-sm text-zinc-400 line-clamp-2">{exercise.description}</p>
-              <div className="flex items-center gap-2 mt-2 text-xs text-zinc-500">
+              <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">{exercise.description}</p>
+              <div className="flex items-center gap-2 mt-2 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1">
                   <Dumbbell className="w-3 h-3" />
                   {exercise.equipment}
                 </span>
-                <span>•</span>
-                <span>{exercise.defaultSets} × {exercise.defaultReps} reps</span>
+                <span className="text-border">|</span>
+                <span>{exercise.defaultSets} x {exercise.defaultReps} reps</span>
               </div>
             </div>
-            <div className="shrink-0 text-zinc-500">
+            <div className="shrink-0 text-muted-foreground">
               {isExpanded ? (
                 <ChevronUp className="w-5 h-5" />
               ) : (
@@ -99,20 +98,18 @@ export default function LibraryPage() {
           </div>
         </button>
         
-        {/* Expanded Content */}
         {isExpanded && (
-          <div className="px-4 pb-4 border-t border-zinc-800 pt-4 animate-slide-up">
-            {/* Secondary Muscles */}
+          <div className="px-4 pb-4 border-t border-border pt-4 animate-slide-up">
             {exercise.secondaryMuscles && exercise.secondaryMuscles.length > 0 && (
               <div className="mb-4">
-                <h4 className="text-xs font-medium text-zinc-400 uppercase tracking-wide mb-2">
+                <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-widest mb-2">
                   Also Works
                 </h4>
-                <div className="flex flex-wrap gap-1">
+                <div className="flex flex-wrap gap-1.5">
                   {exercise.secondaryMuscles.map(muscle => (
                     <span 
                       key={muscle}
-                      className="px-2 py-1 rounded-full text-xs bg-zinc-800 text-zinc-300 capitalize"
+                      className="px-2 py-1 rounded-lg text-xs bg-muted border border-border text-foreground/70 capitalize"
                     >
                       {muscle}
                     </span>
@@ -121,35 +118,33 @@ export default function LibraryPage() {
               </div>
             )}
             
-            {/* Instructions */}
             <div className="mb-4">
-              <h4 className="text-xs font-medium text-zinc-400 uppercase tracking-wide mb-2">
+              <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-widest mb-2">
                 Instructions
               </h4>
               <ol className="space-y-2">
                 {exercise.instructions.map((step, i) => (
-                  <li key={i} className="flex gap-2 text-sm text-zinc-300">
-                    <span className="shrink-0 w-5 h-5 rounded-full bg-[#FF0099]/20 text-[#FF0099] text-xs flex items-center justify-center">
+                  <li key={i} className="flex gap-2 text-sm text-foreground/80">
+                    <span className="shrink-0 w-5 h-5 rounded-full bg-accent/10 text-accent text-xs flex items-center justify-center font-medium">
                       {i + 1}
                     </span>
-                    <span>{step}</span>
+                    <span className="leading-relaxed">{step}</span>
                   </li>
                 ))}
               </ol>
             </div>
             
-            {/* Tips */}
             {exercise.tips && exercise.tips.length > 0 && (
               <div>
-                <h4 className="text-xs font-medium text-zinc-400 uppercase tracking-wide mb-2 flex items-center gap-1">
+                <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-widest mb-2 flex items-center gap-1">
                   <Info className="w-3 h-3" />
                   Tips
                 </h4>
                 <ul className="space-y-1">
                   {exercise.tips.map((tip, i) => (
-                    <li key={i} className="flex gap-2 text-sm text-zinc-400">
-                      <span className="text-[#FF0099]">•</span>
-                      <span>{tip}</span>
+                    <li key={i} className="flex gap-2 text-sm text-muted-foreground">
+                      <span className="text-accent">&#x2022;</span>
+                      <span className="leading-relaxed">{tip}</span>
                     </li>
                   ))}
                 </ul>
@@ -163,21 +158,24 @@ export default function LibraryPage() {
 
   return (
     <div className="min-h-[calc(100vh-4rem)] relative">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-pink-900/5 via-zinc-950 to-zinc-950" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-accent/[0.03] rounded-full blur-3xl pointer-events-none" />
       
       <div className="relative max-w-4xl mx-auto px-4 py-6">
         {/* Header */}
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold mb-2">Exercise Library</h1>
-          <p className="text-zinc-400">
-            {exercises.length} kettlebell exercises to master
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium mb-3">
+            <BookOpen className="w-3 h-3" />
+            {exercises.length} exercises
+          </div>
+          <h1 className="text-2xl font-bold mb-2 text-foreground">Exercise Library</h1>
+          <p className="text-muted-foreground">
+            Master every kettlebell movement
           </p>
         </div>
 
         {/* Search */}
         <div className="relative mb-4">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
             type="text"
             placeholder="Search exercises..."
@@ -192,10 +190,10 @@ export default function LibraryPage() {
           <button
             onClick={() => setSelectedMuscleGroup("all")}
             className={cn(
-              "px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all",
+              "px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all cursor-pointer",
               selectedMuscleGroup === "all"
-                ? "bg-[#FF0099] text-white"
-                : "bg-zinc-800 text-zinc-400 hover:bg-zinc-700 hover:text-zinc-200"
+                ? "bg-accent text-accent-foreground shadow-[0_1px_4px_rgba(249,115,22,0.3)]"
+                : "bg-muted border border-border text-muted-foreground hover:text-foreground hover:border-border-hover"
             )}
           >
             All ({exercises.length})
@@ -207,13 +205,13 @@ export default function LibraryPage() {
                 key={mg.id}
                 onClick={() => setSelectedMuscleGroup(mg.id)}
                 className={cn(
-                  "px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all flex items-center gap-2",
+                  "px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer",
                   selectedMuscleGroup === mg.id
-                    ? "bg-[#FF0099] text-white"
-                    : "bg-zinc-800 text-zinc-400 hover:bg-zinc-700 hover:text-zinc-200"
+                    ? "bg-accent text-accent-foreground shadow-[0_1px_4px_rgba(249,115,22,0.3)]"
+                    : "bg-muted border border-border text-muted-foreground hover:text-foreground hover:border-border-hover"
                 )}
               >
-                <span>{mg.icon}</span>
+                <span aria-hidden="true">{mg.icon}</span>
                 <span>{mg.label}</span>
                 <span className="opacity-60">({count})</span>
               </button>
@@ -223,14 +221,13 @@ export default function LibraryPage() {
 
         {/* Results Count */}
         {search && (
-          <p className="text-sm text-zinc-400 mb-4">
+          <p className="text-sm text-muted-foreground mb-4">
             Found {filteredExercises.length} exercise{filteredExercises.length !== 1 ? "s" : ""}
           </p>
         )}
 
         {/* Exercise List */}
         {selectedMuscleGroup === "all" && !search ? (
-          // Grouped view when showing all without search
           <div className="space-y-8">
             {MUSCLE_GROUPS.map(mg => {
               const groupExercises = groupedExercises?.[mg.id] || []
@@ -238,10 +235,10 @@ export default function LibraryPage() {
               
               return (
                 <div key={mg.id}>
-                  <h2 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                    <span>{mg.icon}</span>
+                  <h2 className="text-lg font-semibold mb-3 flex items-center gap-2 text-foreground">
+                    <span aria-hidden="true">{mg.icon}</span>
                     <span>{mg.label}</span>
-                    <span className="text-sm text-zinc-500 font-normal">
+                    <span className="text-sm text-muted-foreground font-normal">
                       ({groupExercises.length})
                     </span>
                   </h2>
@@ -259,7 +256,6 @@ export default function LibraryPage() {
             })}
           </div>
         ) : (
-          // Flat list when filtering
           <div className="grid gap-3 sm:grid-cols-2">
             {filteredExercises.map((exercise, index) => (
               <ExerciseCard 
@@ -274,9 +270,9 @@ export default function LibraryPage() {
         {/* Empty State */}
         {filteredExercises.length === 0 && (
           <Card className="p-8 text-center">
-            <div className="text-4xl mb-2">🔍</div>
-            <p className="text-zinc-400 mb-2">No exercises found</p>
-            <p className="text-sm text-zinc-500">
+            <Search className="w-10 h-10 text-muted-foreground/30 mx-auto mb-3" />
+            <p className="text-foreground mb-1 font-medium">No exercises found</p>
+            <p className="text-sm text-muted-foreground">
               Try a different search term or muscle group
             </p>
           </Card>
@@ -285,4 +281,3 @@ export default function LibraryPage() {
     </div>
   )
 }
-
